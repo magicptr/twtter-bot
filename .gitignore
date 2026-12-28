@@ -1,0 +1,18 @@
+# 敏感文件 - 绝不提交
+config.json
+storage_state.json
+cookies_raw.txt
+subscription.txt
+accounts.db
+gen_mihomo.py
+
+# 运行时文件
+venv/
+__pycache__/
+*.pyc
+logs/
+*.log
+debug.png
+
+# 系统
+.DS_Store

@@ -1,0 +1,36 @@
+{
+  "email": {
+    "sender": "你的QQ邮箱@qq.com",
+    "auth_code": "你的QQ邮箱SMTP授权码",
+    "recipient": "收件邮箱@gmail.com",
+    "smtp_host": "smtp.qq.com",
+    "smtp_port": 465
+  },
+  "twitter": {
+    "storage_state": "storage_state.json",
+    "keywords": {
+      "ai":   ["AI", "LLM", "大模型", "OpenAI", "Claude", "GPT", "人工智能"],
+      "tech": ["tech news", "科技"],
+      "dev":  ["Java", "Spring Boot", "Spring", "JVM", "后端开发", "编程", "程序员", "programming"]
+    },
+    "quotas": {"ai": 7, "tech": 3, "dev": 5},
+    "filter_terms": [
+      "ai", "gpt", "llm", "openai", "claude", "anthropic", "gemini", "deepseek",
+      "model", "智能", "模型", "算法", "机器学", "机器人", "robot",
+      "java", "spring", "后端", "backend", "编程", "程序员", "代码", "开发",
+      "coding", "programming", "developer", "software", "github", "linux",
+      "数据库", "sql", "redis", "微服务", "docker", "kubernetes", "k8s",
+      "tech", "科技", "芯片", "chip", "nvidia", "英伟达", "framework",
+      "kernel", "compiler", "编译", "架构", "架构师"
+    ],
+    "filter_bypass_likes": 300,
+    "top_n": 15,
+    "min_likes": 0,
+    "proxy": "http://127.0.0.1:7890",
+    "max_age_hours": 96
+  },
+  "translate": {
+    "provider": "google",
+    "deepl_key": null
+  }
+}
