@@ -48,6 +48,26 @@ async def _async_scrape(tw):
                 print(f"[warn] [{cat}] {kw} 搜索异常: {type(e).__name__}: {str(e)[:120]}")
             await asyncio.sleep(8)  # 间隔 8 秒，避免触发限流
 
+    # ---- 关注博主：抓他们最新的帖子 ----
+    for uname in tw.get("follow_users", []):
+        print(f"[scrape] [follow] @{uname} ({_time.strftime('%H:%M:%S')})")
+        try:
+            u = await api.user_by_login(uname)
+            if not u:
+                print(f"[warn] 用户 @{uname} 不存在，跳过")
+            else:
+                async for t in api.user_tweets(u.id, limit=10):
+                    # 转发推文解包成原帖，避免空内容和重复计分
+                    if t.retweetedTweet:
+                        t = t.retweetedTweet
+                    if t.url and t.url not in tweets:
+                        tweets[t.url] = t
+                        cat_of[t.url] = "follow"
+                        kw_of[t.url] = f"@{uname}"
+        except Exception as e:
+            print(f"[warn] @{uname} 抓取异常: {type(e).__name__}: {str(e)[:120]}")
+        await asyncio.sleep(8)
+
     if not tweets:
         raise RuntimeError("没有抓到任何推文（账号可能被限流或 Cookie 失效）")
 
@@ -58,7 +78,10 @@ async def _async_scrape(tw):
 
     items = []
     for url, t in tweets.items():
-        if t.date is not None and now - t.date > timedelta(hours=max_age_h):
+        age_limit = max_age_h
+        if cat_of.get(url) == "follow":
+            age_limit = tw.get("follow_max_age_hours", 168)
+        if t.date is not None and now - t.date > timedelta(hours=age_limit):
             continue
         text = (t.rawContent or "").strip()
         low = text.lower()

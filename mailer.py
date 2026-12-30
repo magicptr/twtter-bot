@@ -21,7 +21,7 @@ def fmt(n):
 
 
 def build_html(report_name, items, note=""):
-    CAT_ZH = {"ai": "AI", "tech": "科技", "dev": "编程/后端", "all": "综合"}
+    CAT_ZH = {"ai": "AI", "tech": "科技", "dev": "编程/后端", "follow": "关注博主", "all": "综合"}
     rows = []
     for i, t in enumerate(items, 1):
         text = html.escape(t.get("text", ""))

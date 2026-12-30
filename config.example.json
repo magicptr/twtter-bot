@@ -13,7 +13,13 @@
       "tech": ["tech news", "科技"],
       "dev":  ["Java", "Spring Boot", "Spring", "JVM", "后端开发", "编程", "程序员", "programming"]
     },
-    "quotas": {"ai": 7, "tech": 3, "dev": 5},
+    "quotas": {"ai": 6, "tech": 2, "dev": 4, "follow": 3},
+    "follow_users": [
+      "OpenAI", "AnthropicAI", "sama", "karpathy", "ylecun", "AndrewYNg",
+      "GoogleDeepMind", "TechCrunch", "TheVerge",
+      "springcentral", "joshlong", "baeldung", "Javarevisited"
+    ],
+    "follow_max_age_hours": 168,
     "filter_terms": [
       "ai", "gpt", "llm", "openai", "claude", "anthropic", "gemini", "deepseek",
       "model", "智能", "模型", "算法", "机器学", "机器人", "robot",

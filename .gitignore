@@ -5,6 +5,7 @@ cookies_raw.txt
 subscription.txt
 accounts.db
 gen_mihomo.py
+pushed.db
 
 # 运行时文件
 venv/
